@@ -1,0 +1,34 @@
+hardware:
+  profile: auto
+  seed: 42
+
+commands:
+  num_classes: 10
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.3
+
+  train:
+    output_dir: checkpoints/commands
+    num_train_epochs: 30
+    learning_rate: 1.0e-3
+    warmup_steps: 100
+    save_steps: 200
+    eval_steps: 200
+    logging_steps: 20
+    load_best_model_at_end: true
+    metric_for_best_model: eval_loss
+    greater_is_better: false
+    max_grad_norm: 5.0
+
+# Command labels (TODO Ecos-04): define final label set
+# - start_translation
+# - stop
+# - repeat
+# - slower
+# - next
+# - previous
+# - help
+# - cancel
+# - confirm
+# - unknown

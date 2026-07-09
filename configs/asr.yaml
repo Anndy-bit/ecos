@@ -1,0 +1,34 @@
+hardware:
+  profile: auto   # auto-selects batch_size/precision/lora based on VRAM
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  manifest_dir: data/manifests
+
+asr:
+  model_id: openai/whisper-small    # whisper-tiny for low-resource experiments
+  language_src: es                   # source language for initial fine-tune
+  task: transcribe
+
+  train:
+    output_dir: checkpoints/asr
+    num_train_epochs: 20
+    learning_rate: 1.0e-4
+    warmup_steps: 500
+    save_steps: 500
+    eval_steps: 500
+    logging_steps: 50
+    load_best_model_at_end: true
+    metric_for_best_model: wer
+    greater_is_better: false
+    max_grad_norm: 1.0
+
+  lora:
+    r: 8
+    lora_alpha: 16
+    target_modules:
+      - q_proj
+      - v_proj
+    lora_dropout: 0.05
+    bias: none

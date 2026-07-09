@@ -1,0 +1,19 @@
+hardware:
+  profile: auto
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  manifest_dir: data/manifests
+  audio_ext: wav
+
+preprocess:
+  sample_rate: 16000
+  n_mfcc: 80
+  n_fft: 400
+  hop_length: 160
+  max_duration_sec: 30.0
+  augmentation: true
+  augment_noise_snr_db: 15.0
+  augment_speed_min: 0.9
+  augment_speed_max: 1.1

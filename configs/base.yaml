@@ -1,0 +1,15 @@
+# Base config — hardware profile and global seed.
+# Override any value with ECOS__SECTION__KEY env vars.
+# e.g. ECOS__HARDWARE__PROFILE=low_vram ecos train-asr configs/asr.yaml
+
+hardware:
+  profile: auto   # auto | cpu | low_vram | mid_vram | high_vram
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  manifest_dir: data/manifests
+  audio_ext: wav
+  languages:
+    - es     # Spanish
+    - emb    # Emberá Katío

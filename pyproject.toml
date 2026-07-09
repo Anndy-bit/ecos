@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ecos"
+version = "0.1.0"
+description = "Bidirectional voice translation: Emberá Katío <-> Spanish — offline-first pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.2",
+    "torchaudio>=2.2",
+    "transformers>=4.40",
+    "datasets>=2.19",
+    "peft>=0.10",
+    "accelerate>=0.29",
+    "evaluate>=0.4",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "typer>=0.12",
+    "rich>=13",
+    "pyyaml>=6.0",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "optimum[exporters]>=1.19",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+ecos = "ecos.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ecos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

@@ -1,0 +1,12 @@
+hardware:
+  profile: cpu   # export runs on CPU; no VRAM needed
+  seed: 42
+
+export:
+  output_dir: exports/mobile
+  opset_version: 17
+  quantization: int8        # none | int8 | fp16
+  models_to_export:
+    - asr
+    - mt
+    # - tts  # uncomment after Ecos-09
